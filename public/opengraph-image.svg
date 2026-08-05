@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f2f0e9"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="#123d35"/>
+  <g fill="#d4a83f"><rect x="126" y="126" width="11" height="42" rx="5"/><rect x="145" y="114" width="11" height="54" rx="5"/><rect x="164" y="134" width="11" height="34" rx="5"/></g>
+  <text x="196" y="160" fill="#fff" font-family="Arial, sans-serif" font-size="38" font-weight="700">EnquiryOps</text>
+  <text x="126" y="300" fill="#fff" font-family="Georgia, serif" font-size="65">Put AI to work across the</text>
+  <text x="126" y="382" fill="#fff" font-family="Georgia, serif" font-size="65">business you already run.</text>
+  <text x="126" y="470" fill="#c7d6d2" font-family="Arial, sans-serif" font-size="26">Practical AI assisted workflows for Irish small and medium businesses.</text>
+</svg>

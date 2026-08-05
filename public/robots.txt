@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://enquiryops.ie
+Sitemap: https://enquiryops.ie/sitemap.xml
