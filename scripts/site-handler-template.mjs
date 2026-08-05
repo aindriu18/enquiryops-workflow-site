@@ -154,9 +154,6 @@ async function handleAccess(request, env) {
   }
   if (request.method !== "POST") return accessPage(env, { error: "This address only accepts password submissions.", status: 405 });
 
-  const requestUrl = new URL(request.url);
-  const origin = request.headers.get("origin");
-  if (origin && origin !== requestUrl.origin) return accessPage(env, { error: "The request could not be verified.", status: 403 });
   if (accessAttemptLimited(request)) return accessPage(env, { error: "Too many attempts were received. Please wait ten minutes and try again.", status: 429 });
   const contentLength = Number(request.headers.get("content-length") || 0);
   if (contentLength > 4096) return accessPage(env, { error: "The password submission was too large.", status: 413 });
