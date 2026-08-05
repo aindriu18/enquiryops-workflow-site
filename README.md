@@ -69,6 +69,20 @@ npm run build
 
 The build process creates the static export and packages the hosting handler in `dist`.
 
+## Private interview demonstration
+
+`wrangler.jsonc` defines a separate Cloudflare Worker named `enquiryops-interview-demo`. It uses the generated `dist/server/index.js` package and does not attach the Worker to `enquiryops.ie`.
+
+The interview configuration enables two safeguards:
+
+* `FORM_PREVIEW_MODE` validates the questionnaire and demonstrates the complete interface without emailing or storing the answers.
+* `INTERVIEW_DEMO_MODE` adds an interview notice, sends crawler blocking headers and serves a `robots.txt` file that disallows indexing.
+* A shared password gate protects every page, asset and form endpoint with a signed, secure browser session.
+
+The password and session signing key are stored as the Cloudflare secrets `INTERVIEW_ACCESS_PASSWORD` and `INTERVIEW_SESSION_SECRET`. They must never be added to `wrangler.jsonc` or committed to the repository. A successful sign in creates an HTTP only, secure cookie that expires after seven days. Reviewers can lock the preview from the notice at the top of each page.
+
+No Proton SMTP credentials are required for the interview deployment. Anyone who has the shared password can open the demonstration, so the password should be sent separately from the preview link and changed after the review process.
+
 ## Data handling
 
 The website does not include a lead database. Questionnaire submissions are sent to the configured Proton Mail account. `DATA_HANDLING.md` documents the intended minimisation, access, retention and deletion procedures.
